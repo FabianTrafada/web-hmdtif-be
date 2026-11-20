@@ -1,0 +1,8 @@
+.env
+.env.local
+node_modules/
+.neon
+/tmp
+/tmp-build-errors
+coverage.out
+*.test

@@ -1,0 +1,64 @@
+version: '3'
+
+vars:
+  MIGRATE_DIR: db/migrations
+  SEED_DIR: db/seed
+
+dotenv: ['.env.local', '.env']
+
+tasks:
+  default:
+    desc: Pasang dependency
+    cmds:
+      - go mod tidy
+
+  dev:
+    desc: Jalankan server dengan hot reload
+    cmds:
+      - air
+
+  run:
+    desc: Jalankan server tanpa hot reload
+    cmds:
+      - go run ./cmd/api
+
+  token:
+    desc: "Cetak cookie sesi. Pakai: task token EMAIL=infokom@hmdtif.test"
+    cmds:
+      - go run ./cmd/token {{.EMAIL}}
+
+  migrate:
+    desc: Jalankan semua migration (pakai koneksi DIRECT)
+    cmds:
+      - migrate -path {{.MIGRATE_DIR}} -database "{{.DATABASE_URL_UNPOOLED}}" up
+
+  migrate:down:
+    desc: Rollback satu migration
+    cmds:
+      - migrate -path {{.MIGRATE_DIR}} -database "{{.DATABASE_URL_UNPOOLED}}" down 1
+
+  seed:
+    desc: Isi data awal (semua file di db/seed, urut nama)
+    cmds:
+      - |
+        for f in $(ls {{.SEED_DIR}}/*.sql | sort); do
+          echo "== $f"
+          psql "{{.DATABASE_URL_UNPOOLED}}" -v ON_ERROR_STOP=1 -f "$f"
+        done
+
+  fmt:
+    cmds:
+      - gofmt -l -w .
+
+  vet:
+    cmds:
+      - go vet ./...
+
+  test:
+    cmds:
+      - go test ./...
+
+  docs:
+    desc: Buka Swagger di browser
+    cmds:
+      - xdg-open http://localhost:8080/docs

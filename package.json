@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@neon/config": "^1.14.4",
+    "@neon/env": "^2.1.7"
+  },
+  "name": "web-hmdtif-be",
+  "private": true,
+  "scripts": {
+    "build": "go build -o ./tmp/api ./cmd/api",
+    "start": "go run ./cmd/api",
+    "dev": "air",
+    "seed": "sh -c 'for f in $(ls db/seed/*.sql | sort); do psql \"$DATABASE_URL_UNPOOLED\" -v ON_ERROR_STOP=1 -f \"$f\"; done'"
+  }
+}
