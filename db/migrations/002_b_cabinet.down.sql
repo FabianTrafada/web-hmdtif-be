@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS fokus_kerja;
+DROP TABLE IF EXISTS program_kerja;
+DROP TABLE IF EXISTS bidang;
+DROP TABLE IF EXISTS staff;
